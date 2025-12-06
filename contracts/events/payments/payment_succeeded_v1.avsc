@@ -1,0 +1,121 @@
+{
+  "type": "record",
+  "namespace": "com.example.payments",
+  "name": "PaymentSucceeded",
+  "doc": "Emitted when a payment attempt for an order is successfully completed.",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Globally unique event id (UUID)."
+    },
+    {
+      "name": "event_time",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-micros"
+      },
+      "doc": "Time when the payment succeeded, UTC."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service producing the event, e.g. 'payment_service'."
+    },
+
+    {
+      "name": "payment_id",
+      "type": "string",
+      "doc": "Internal payment identifier."
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "doc": "Associated order id."
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "doc": "Customer who made the payment."
+    },
+
+    {
+      "name": "payment_provider",
+      "type": "string",
+      "doc": "Payment provider, e.g. 'stripe', 'adyen', 'paypal'."
+    },
+    {
+      "name": "payment_method_type",
+      "type": "string",
+      "doc": "High-level method, e.g. 'card', 'wallet', 'bank_transfer'."
+    },
+    {
+      "name": "card_brand",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Card brand (e.g. 'VISA'); null for non-card methods."
+    },
+
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "ISO 4217 currency code."
+    },
+    {
+      "name": "amount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 2
+      },
+      "doc": "Authorized and captured amount."
+    },
+    {
+      "name": "fee_amount",
+      "type": [
+        "null",
+        {
+          "type": "bytes",
+          "logicalType": "decimal",
+          "precision": 18,
+          "scale": 2
+        }
+      ],
+      "default": null,
+      "doc": "Optional provider fee amount."
+    },
+
+    {
+      "name": "payment_status",
+      "type": {
+        "type": "enum",
+        "name": "PaymentStatus",
+        "symbols": ["SUCCEEDED"]
+      },
+      "doc": "Payment status; may expand with more symbols in future."
+    },
+
+    {
+      "name": "provider_transaction_id",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Id of the payment in the provider system."
+    },
+    {
+      "name": "tenant_id",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Multi-tenant account id if applicable."
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "type": "record",
+  "namespace": "com.example.orders",
+  "name": "OrderCreated",
+  "doc": "Emitted when a customer successfully places an order.",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Globally unique event id (UUID)."
+    },
+    {
+      "name": "event_time",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-micros"
+      },
+      "doc": "Time when the event was produced, in UTC."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "doc": "Service that produced this event, e.g. 'checkout_service'."
+    },
+
+    {
+      "name": "order_id",
+      "type": "string",
+      "doc": "Business identifier for the order."
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "doc": "Internal identifier for the customer placing the order."
+    },
+
+    {
+      "name": "currency",
+      "type": "string",
+      "doc": "ISO 4217 currency code, e.g. 'USD', 'CAD'."
+    },
+    {
+      "name": "amount_gross",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 2
+      },
+      "doc": "Total order amount including tax and discounts."
+    },
+    {
+      "name": "amount_net",
+      "type": [
+        "null",
+        {
+          "type": "bytes",
+          "logicalType": "decimal",
+          "precision": 18,
+          "scale": 2
+        }
+      ],
+      "default": null,
+      "doc": "Optional net amount excluding tax; may be null for some regions."
+    },
+
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderItem",
+          "fields": [
+            { "name": "sku", "type": "string" },
+            { "name": "name", "type": "string" },
+            {
+              "name": "unit_price",
+              "type": {
+                "type": "bytes",
+                "logicalType": "decimal",
+                "precision": 18,
+                "scale": 2
+              }
+            },
+            { "name": "quantity", "type": "int" }
+          ]
+        }
+      },
+      "doc": "Line items in the order."
+    },
+
+    {
+      "name": "order_created_at",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-micros"
+      },
+      "doc": "Timestamp when the order was created in the source DB, UTC."
+    },
+    {
+      "name": "tenant_id",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Optional tenant or account id for multi-tenant environments."
+    },
+    {
+      "name": "country_code",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "ISO 3166-1 alpha-2 country code for customer or shipping address."
+    }
+  ]
+}
